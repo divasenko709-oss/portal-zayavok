@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сообщить о проблеме с электричеством</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container glass-panel">
+    <h1>⚡ Сообщить о проблеме</h1>
+    <p class="subtitle">Ленинградские электрические сети</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/" enctype="multipart/form-data">
+        <label>Населённый пункт *</label>
+        <select name="settlement" required>
+            <option value="ст. Ленинградская">ст. Ленинградская</option>
+            <option value="ст. Кущёвская">ст. Кущёвская</option>
+            <option value="ст. Староминская">ст. Староминская</option>
+            <option value="ст. Щербиновская">ст. Щербиновская</option>
+            <option value="г. Ейск">г. Ейск</option>
+        </select>
+
+        <div class="form-row">
+            <div>
+                <label>Улица *</label>
+                <input type="text" name="street" placeholder="ул. Красная" required>
+            </div>
+            <div>
+                <label>Дом *</label>
+                <input type="text" name="house" placeholder="15" required>
+            </div>
+        </div>
+
+        <label>Тип проблемы *</label>
+        <select name="problem_type" required>
+            <option value="">— выберите —</option>
+            <option>Мигает свет</option>
+            <option>Просело напряжение</option>
+            <option>Провис / обрыв провода</option>
+            <option>Упало дерево на линию</option>
+            <option>Искрит опора / ТП</option>
+            <option>Другое</option>
+        </select>
+
+        <label>Описание (необязательно)</label>
+        <textarea name="description" rows="3" placeholder="Опишите проблему подробнее"></textarea>
+
+        <label>Прикрепить фото (необязательно)</label>
+        <input type="file" name="photo" accept="image/*" class="file-input">
+
+        <button type="submit">Отправить заявку</button>
+    </form>
+
+    <p style="margin-top: 20px; text-align: center;">
+        {% if current_user.is_authenticated %}
+            Вы вошли как <b>{{ current_user.username }}</b> ({{ current_user.role }})
+            <a href="/logout" style="color: #d32f2f;">Выйти</a>
+        {% endif %}
+    </p>
+</div>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
+<script>
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+        document.getElementById('theme-btn').innerText = '☀️';
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        document.getElementById('theme-btn').innerText = isDark ? '☀️' : '🌙';
+    }
+</script>
+</body>
+</html>

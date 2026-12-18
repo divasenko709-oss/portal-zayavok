@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявка принята</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container glass-panel" style="text-align: center;">
+    <h1>✅ Заявка принята</h1>
+    <p style="margin: 20px 0; font-size: 18px;">Номер вашей заявки: <strong style="color: #1a5fb4; font-size: 24px;">№{{ zayavka_id }}</strong></p>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Диспетчер увидит её в системе. Если проблема групповая (несколько заявок с одной улицы), она будет подсвечена автоматически.</p>
+
+    <a href="/" style="display: inline-block; padding: 14px 24px; background: linear-gradient(135deg, #1a5fb4, #0d47a1); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s; box-shadow: 0 4px 15px rgba(26, 95, 180, 0.3);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+        ← Вернуться на главную
+    </a>
+</div>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
+<script>
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        document.body.classList.add('dark-theme');
+        document.getElementById('theme-btn').innerText = '☀️';
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('dark-theme');
+        const isDark = document.body.classList.contains('dark-theme');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        document.getElementById('theme-btn').innerText = isDark ? '☀️' : '🌙';
+    }
+</script>
+</body>
+</html>

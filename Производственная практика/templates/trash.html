@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container wide glass-panel">
+    <div class="header-actions">
+        <h1>🗑 Корзина (удаленные заявки)</h1>
+        <div style="display: flex; gap: 15px;">
+            <a href="/admin" class="btn-export" style="background: #1a5fb4;">← Назад к панели</a>
+        </div>
+    </div>
+
+    {% if zayavki %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th><th>Фото</th><th>Нас. пункт</th><th>Адрес</th><th>Тип</th><th>Время</th><th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for z in zayavki %}
+                <tr>
+                    <td>{{ z.id }}</td>
+                    <td>
+                        {% if z.photo %}
+                            <a href="{{ url_for('static', filename='uploads/' + z.photo) }}" target="_blank">
+                                <img src="{{ url_for('static', filename='uploads/' + z.photo) }}" class="thumb" alt="Фото">
+                            </a>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>{{ z.settlement }}</td>
+                    <td>{{ z.street }}, {{ z.house }}</td>
+                    <td>{{ z.problem_type }}</td>
+                    <td class="time-cell">{{ z.created_at.replace('T', ' ')[5:16] }}</td>
+                    <td class="actions">
+                        <a href="/admin/restore/{{ z.id }}" style="background: #2e7d32;">Восстановить</a>
+                        <a href="/admin/hard_delete/{{ z.id }}" class="btn-delete" onclick="return confirm('Удалить НАВСЕГДА? Фото тоже исчезнет.')">Удалить навсегда</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-msg">Корзина пуста.</p>
+    {% endif %}
+</div>
+</body>
+</html>

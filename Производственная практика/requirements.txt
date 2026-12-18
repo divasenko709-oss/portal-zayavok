@@ -1,0 +1,6 @@
+Flask
+python-dotenv
+requests
+openpyxl
+Flask-Login
+Werkzeug
